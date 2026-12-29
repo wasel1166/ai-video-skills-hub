@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر مهارات الفيديو والموشن جرافيك | AI Video Skills Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="2" />
+            <path d="M10 9.5L15.5 12L10 14.5V9.5Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>مختبر مهارات الفيديو</strong>
+          <small>AI Video Skills Studio</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#picker">اختر استايلك</a>
+        <a href="#combos">وصفات الإنتاج</a>
+        <a href="#catalog">المعرض الكامل</a>
+        <button id="openCompareBtn" class="nav-compare-btn" type="button">
+          المقارنة
+          <span id="compareCountBadge" class="count-badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="dot-live"></span>
+            47 مهارة مجانية: فيديو وموشن جرافيك و3D وتصميم
+          </div>
+          <h1>
+            استعرض كل استايل فيديو بالذكاء الاصطناعي
+            <span class="accent-word">وشاهد النتيجة</span>
+            قبل أن تستخدمه
+          </h1>
+          <p class="hero-sub">
+            بدل ما تحتار بين عشرات المهارات وتجرّب بالصدفة، جمعنا لك كل مهارات المونتاج والتحريك والإخراج في موقع واحد — مع معاينة حية متحركة لكل استايل، ودليل ذكي يختار لك الأنسب، وتحميل مباشر ومجاني لملف <code>SKILL.md</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="#picker" class="btn btn-primary">ابدأ دليل اختيار الاستايل</a>
+            <a href="#catalog" class="btn btn-ghost">استعرض جميع المهارات (24)</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>47</strong>
+              <span>إجمالي المهارات المجانية</span>
+            </div>
+            <div class="metric">
+              <strong>18</strong>
+              <span>موشن جرافيك وأنيميشن</span>
+            </div>
+            <div class="metric">
+              <strong>6</strong>
+              <span>مونتاج وإخراج الفيديوهات</span>
+            </div>
+            <div class="metric">
+              <strong>23</strong>
+              <span>3D/WebGL وتصميم ومخططات</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-reel">
+          <div class="hero-reel-frame">
+            <canvas id="heroPreviewCanvas" aria-label="معاينة سريعة لعدة استايلات فيديو"></canvas>
+            <div class="hero-reel-hud">
+              <span id="heroSkillLabel" class="hud-chip">Zack D. 3D Explainer</span>
+              <span class="hud-chip hud-dim" id="heroRatioLabel">16:9</span>
+            </div>
+            <div class="hero-reel-dots" id="heroReelDots" aria-label="تبديل الاستايل المعروض"></div>
+          </div>
+          <div class="hero-reel-caption">
+            <span>معاينة حية بتتبدّل تلقائياً بين أشهر الاستايلات</span>
+            <button id="heroOpenBtn" class="text-link-btn" type="button">افتح تفاصيل هذا الاستايل ←</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Style Picker Wizard -->
+    <section id="picker" class="section picker-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">دليل الاختيار الذكي</p>
+            <h2>إزاي تختار الاستايل المناسب لفيديوهاتك؟</h2>
+          </div>
+          <button id="resetPickerBtn" class="btn btn-subtle" type="button">إعادة تعيين الاختيارات</button>
+        </div>
+
+        <div class="picker-grid">
+          <!-- Step 1 -->
+          <div class="picker-step">
+            <div class="step-label">
+              <span class="step-num">1</span>
+              <span>إيه نوع المحتوى اللي بتقدمه؟</span>
+            </div>
+            <div class="choice-list" data-filter="goal">
+              <button type="button" class="choice-pill active" data-value="all">أي نوع</button>
+              <button type="button" class="choice-pill" data-value="explainer">شرح ومعلومات سريعة</button>
+              <button type="button" class="choice-pill" data-value="history">قصص وتاريخ وحكايات</button>
+              <button type="button" class="choice-pill" data-value="documentary">وثائقي وتحقيق وغموض</button>
+              <button type="button" class="choice-pill" data-value="science">علوم وهندسة وفيزياء</button>
+              <button type="button" class="choice-pill" data-value="comedy">ترفيه وكوميديا وميمز</button>
+              <button type="button" class="choice-pill" data-value="asmr">استرخاء وطبخ وASMR</button>
+              <button type="button" class="choice-pill" data-value="workflow">تحليل وإخراج ومونتاج</button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="picker-step">
+            <div class="step-label">
+              <span class="step-num">2</span>
+              <span>فين هتنشر الفيديو (الأبعاد)؟</span>
+            </div>
+            <div class="choice-list" data-filter="ratio">
+              <button type="button" class="choice-pill active" data-value="all">الاثنين (9:16 و 16:9)</button>
+              <button type="button" class="choice-pill" data-value="9:16">طولي 9:16 (Reels / Shorts / TikTok)</button>
+              <button type="button" class="choice-pill" data-value="16:9">عرضي 16:9 (YouTube)</button>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="picker-step">
+            <div class="step-label">
+              <span class="step-num">3</span>
+              <span>إيه الطابع البصري اللي تحبه؟</span>
+            </div>
+            <div class="choice-list" data-filter="look">
+              <button type="button" class="choice-pill active" data-value="all">أي طابع بصري</button>
+              <button type="button" class="choice-pill" data-value="3d">3D ثلاثي الأبعاد</button>
+              <button type="button" class="choice-pill" data-value="2d">2D رسم وموشن جرافيك</button>
+              <button type="button" class="choice-pill" data-value="2.5d">2.5D عمق وبارالاكس</button>
+              <button type="button" class="choice-pill" data-value="cartoon">كرتون وستوب موشن</button>
+              <button type="button" class="choice-pill" data-value="editorial">صحفي وسينمائي</button>
+              <button type="button" class="choice-pill" data-value="tooling">أداة إخراج ومونتاج</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations Panel -->
+        <div class="recommendations-box" id="recommendationsBox">
+          <div class="rec-header">
+            <h3>أفضل 3 ترشيحات مناسبة لاختيارك</h3>
+            <span id="recSummaryText" class="rec-summary">تم عرض أعلى 3 استايلات طلباً — عدّل الخيارات فوق لتخصيص الترشيح</span>
+          </div>
+          <div class="rec-grid" id="recGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skill Combos Section -->
+    <section id="combos" class="section combos-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">وصفات الإنتاج الجاهزة</p>
+            <h2>توليفات جاهزة من أكثر من مهارة لإنتاج فيديو متكامل</h2>
+          </div>
+          <span class="combos-note">اضغط على أي خطوة لمعاينة المهارة، أو انسخ أمر الوصفة كاملة</span>
+        </div>
+        <div class="combos-grid" id="combosGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Catalog -->
+    <section id="catalog" class="section catalog-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">المعرض التفاعلي الكامل</p>
+            <h2>تصفّح جميع المهارات وشاهد النتيجة المتحركة</h2>
+          </div>
+          <div class="aspect-switch" role="group" aria-label="أبعاد المعاينة">
+            <button type="button" class="aspect-btn active" data-aspect="16:9">16:9 عرضي</button>
+            <button type="button" class="aspect-btn" data-aspect="9:16">9:16 طولي</button>
+          </div>
+        </div>
+
+        <!-- Primary Group Switcher -->
+        <div class="group-switcher" id="groupSwitcher" role="tablist" aria-label="التصنيف الرئيسي للمهارات"></div>
+
+        <!-- Search & Category Tabs -->
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+              <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="ابحث باسم الاستايل أو المهارة أو التقنية (مثلاً: Three.js، وثائقي، Stickman، 3D)..."
+            />
+          </div>
+
+          <div class="category-tabs" id="categoryTabs"></div>
+
+          <!-- Extra Smart Classification Filters -->
+          <div class="extra-filters" id="extraFilters">
+            <label class="filter-select-wrap">
+              <span>طول الفيديو</span>
+              <select id="filterLength" aria-label="تصفية حسب طول الفيديو"></select>
+            </label>
+            <label class="filter-select-wrap">
+              <span>الصوت والتعليق</span>
+              <select id="filterAudio" aria-label="تصفية حسب نوع الصوت"></select>
+            </label>
+            <label class="filter-select-wrap">
+              <span>التكلفة والأدوات</span>
+              <select id="filterCost" aria-label="تصفية حسب التكلفة والأدوات"></select>
+            </label>
+            <label class="filter-select-wrap">
+              <span>دعم العربية</span>
+              <select id="filterArabic" aria-label="تصفية حسب دعم اللغة العربية"></select>
+            </label>
+            <button id="resetExtraFiltersBtn" type="button" class="btn btn-subtle btn-sm hidden">مسح التصنيفات</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">جاري التحميل...</span>
+          <div class="results-toggles">
+            <label class="toggle-fav">
+              <input type="checkbox" id="onlyFavsToggle" />
+              <span>المفضلة فقط (<span id="favCountText">0</span>)</span>
+            </label>
+            <label class="toggle-real">
+              <input type="checkbox" id="onlyRealVideosToggle" />
+              <span>فيديو MP4 حقيقي من مشاريعك فقط</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <p>لم نجد مهارات مطابقة لبحثك الحالي.</p>
+          <button id="clearFiltersBtn" class="btn btn-primary" type="button">إظهار كل المهارات</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>مبني مباشرة على مهارات الذكاء الاصطناعي المثبتة لديك — جميع المعاينات والأوامر وملفات <code>SKILL.md</code> مجانية ومتاحة للاستخدام الفوري.</p>
+      <span class="footer-note">AI Video Skills Studio • 2026</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Compare Tray -->
+  <div id="compareTray" class="compare-tray hidden" aria-live="polite">
+    <div class="compare-tray-inner">
+      <div class="compare-tray-items" id="compareTrayItems"></div>
+      <div class="compare-tray-actions">
+        <button id="launchCompareBtn" class="btn btn-primary btn-sm" type="button">قارن الآن</button>
+        <button id="clearCompareBtn" class="btn btn-subtle btn-sm" type="button">مسح</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Preview Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button id="closeDetailModal" class="modal-close" type="button" aria-label="إغلاق">×</button>
+
+      <div class="modal-layout">
+        <div class="modal-stage">
+          <div class="modal-stage-tabs" id="modalMediaTabs">
+            <button type="button" class="stage-tab active" data-media-tab="live">معاينة الاستايل (Live)</button>
+            <button type="button" class="stage-tab hidden" id="realVideoTabBtn" data-media-tab="real">فيديو حقيقي من مشاريعك (MP4)</button>
+          </div>
+
+          <div class="stage-viewport" id="modalStageViewport">
+            <canvas id="modalPreviewCanvas"></canvas>
+            <video id="modalRealVideo" class="hidden" controls playsinline preload="metadata"></video>
+          </div>
+
+          <div class="stage-controls" id="modalLiveControls">
+            <button id="modalPlayPauseBtn" class="btn btn-subtle btn-sm" type="button">إيقاف مؤقت</button>
+            <button id="modalRestartBtn" class="btn btn-subtle btn-sm" type="button">إعادة من البداية</button>
+            <div class="stage-aspect">
+              <button type="button" class="aspect-mini active" data-modal-aspect="16:9">16:9</button>
+              <button type="button" class="aspect-mini" data-modal-aspect="9:16">9:16</button>
+            </div>
+          </div>
+
+          <div id="realVideoPathNote" class="real-path-note hidden"></div>
+        </div>
+
+        <div class="modal-info">
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle"></h2>
+          <p class="modal-en" id="modalEnName"></p>
+          <p class="modal-summary" id="modalSummary"></p>
+
+          <div class="info-tabs">
+            <button type="button" class="info-tab active" data-info-tab="overview">نظرة عامة</button>
+            <button type="button" class="info-tab" data-info-tab="example">مثال فيديو مقترح</button>
+            <button type="button" class="info-tab" data-info-tab="prompt">الأمر الجاهز</button>
+          </div>
+
+          <div class="info-panel" id="infoPanelOverview">
+            <div class="info-block">
+              <h4>متى تختار هذا الاستايل؟</h4>
+              <p id="modalWhyUse"></p>
+            </div>
+            <div class="info-block">
+              <h4>البصمة البصرية (Visual DNA)</h4>
+              <p id="modalVisualDna"></p>
+            </div>
+            <div class="spec-grid" id="modalSpecGrid"></div>
+            <div class="info-block">
+              <h4>التقنيات المستخدمة</h4>
+              <div class="chip-row" id="modalTools"></div>
+            </div>
+          </div>
+
+          <div class="info-panel hidden" id="infoPanelExample">
+            <div class="example-box">
+              <div class="example-head">
+                <span class="mini-pill group-motion">فكرة فيديو جاهزة للإنتاج</span>
+                <span id="modalExampleFile" class="example-file"></span>
+              </div>
+              <h4 id="modalExampleTitle"></h4>
+              <p class="example-hook" id="modalExampleHook"></p>
+              <p class="example-concept" id="modalExampleConcept"></p>
+              <button type="button" class="btn btn-primary btn-sm" id="copyExamplePromptBtn">نسخ برومبت إنتاج هذا المثال</button>
+              <p class="example-tip">بعد إنتاج الفيديو ضعه في مجلد <code>sample-videos/</code> بنفس الاسم ثم شغّل <code>sync-skills.bat</code> ليظهر تلقائياً داخل الموقع.</p>
+            </div>
+          </div>
+
+          <div class="info-panel hidden" id="infoPanelPrompt">
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span>أمر جاهز بالعربية</span>
+                <button type="button" class="copy-mini-btn" id="copyPromptArBtn">نسخ</button>
+              </div>
+              <pre id="modalPromptAr"></pre>
+            </div>
+            <div class="prompt-box">
+              <div class="prompt-box-head">
+                <span>English Prompt</span>
+                <button type="button" class="copy-mini-btn" id="copyPromptEnBtn">Copy</button>
+              </div>
+              <pre id="modalPromptEn" dir="ltr"></pre>
+            </div>
+          </div>
+
+          <div class="modal-footer-actions">
+            <button id="modalDownloadBtn" class="btn btn-primary" type="button">تحميل المهارة (SKILL.md)</button>
+            <button id="modalFavBtn" class="btn btn-ghost" type="button">☆ حفظ بالمفضلة</button>
+            <button id="modalShareBtn" class="btn btn-subtle" type="button">نسخ رابط الاستايل</button>
+            <button id="modalCompareToggleBtn" class="btn btn-ghost" type="button">إضافة للمقارنة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-dialog modal-dialog-wide">
+      <button id="closeCompareModal" class="modal-close" type="button" aria-label="إغلاق">×</button>
+      <div class="compare-head">
+        <h2 id="compareModalTitle">مقارنة الاستايلات جنباً إلى جنب</h2>
+        <p>قارن حتى 3 مهارات مع معاينة حية لكل استايل عشان تحسم قرارك بسرعة.</p>
+      </div>
+      <div id="compareGrid" class="compare-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="skills-raw.js"></script>
+  <script src="skills-data.js"></script>
+  <script src="skills-auto.js"></script>
+  <script src="previews.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
